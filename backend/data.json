@@ -1,0 +1,79 @@
+{
+  "songs": [
+    {
+      "id": 1,
+      "title": "Starboy",
+      "artist": "The Weeknd, Daft Punk",
+      "album": "Starboy",
+      "duration": 230,
+      "price": 1.29,
+      "cover_url": "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=300&q=80",
+      "genre": "Pop",
+      "isFeatured": true
+    },
+    {
+      "id": 2,
+      "title": "Blinding Lights",
+      "artist": "The Weeknd",
+      "album": "After Hours",
+      "duration": 200,
+      "price": 1.49,
+      "cover_url": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=300&q=80",
+      "genre": "Synthwave",
+      "isFeatured": true
+    },
+    {
+      "id": 3,
+      "title": "Shape of You",
+      "artist": "Ed Sheeran",
+      "album": "Divide",
+      "duration": 233,
+      "price": 0.99,
+      "cover_url": "https://images.unsplash.com/photo-1493225457124-a1a2a5f5294b?auto=format&fit=crop&w=300&q=80",
+      "genre": "Pop",
+      "isFeatured": false
+    },
+    {
+      "id": 4,
+      "title": "Bohemian Rhapsody",
+      "artist": "Queen",
+      "album": "A Night at the Opera",
+      "duration": 354,
+      "price": 1.99,
+      "cover_url": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=300&q=80",
+      "genre": "Rock",
+      "isFeatured": true
+    }
+  ],
+  "albums": [
+    {
+      "id": 1,
+      "title": "Starboy",
+      "artist": "The Weeknd",
+      "price": 9.99,
+      "cover_url": "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=300&q=80"
+    },
+    {
+      "id": 2,
+      "title": "After Hours",
+      "artist": "The Weeknd",
+      "price": 11.99,
+      "cover_url": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=300&q=80"
+    }
+  ],
+  "artists": [
+    {
+      "id": 1,
+      "name": "The Weeknd",
+      "bio": "Abel Makkonen Tesfaye, known professionally as the Weeknd, is a Canadian singer, songwriter, and record producer.",
+      "avatar_url": "https://images.unsplash.com/photo-1493225457124-a1a2a5f5294b?auto=format&fit=crop&w=300&q=80"
+    }
+  ],
+  "categories": [
+    { "id": "pop", "name": "Pop" },
+    { "id": "rock", "name": "Rock" },
+    { "id": "rap", "name": "Rap" },
+    { "id": "edm", "name": "EDM" },
+    { "id": "synthwave", "name": "Synthwave" }
+  ]
+}

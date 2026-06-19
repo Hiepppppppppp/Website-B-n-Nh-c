@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập - Harmony</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <a href="/index.html" class="logo">HARMONY</a>
+    </div>
+  </header>
+
+  <main class="container" style="max-width: 400px; margin-top: 96px; text-align: center;">
+    <h1 style="font-size: 40px; margin-bottom: 32px;">Đăng nhập</h1>
+    <form onsubmit="event.preventDefault(); localStorage.setItem('user', JSON.stringify({name: 'Thành viên mới'})); window.location.href='/index.html';">
+      <div class="form-group">
+        <input type="email" required placeholder="Email">
+      </div>
+      <div class="form-group">
+        <input type="password" required placeholder="Mật khẩu">
+      </div>
+      <button type="submit" class="btn-primary" style="width: 100%;">Tiếp tục</button>
+    </form>
+  </main>
+</body>
+</html>

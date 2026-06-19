@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giỏ hàng - Harmony</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <a href="/index.html" class="logo">HARMONY</a>
+      <div class="header-actions">
+        <a href="/cart.html" id="cart-btn" class="active">🛒 <span id="cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="margin-top: 64px;">
+    <h1 class="section-title">Giỏ hàng</h1>
+    <div id="cart-items"></div>
+    <div id="cart-summary" style="margin-top: 32px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.1); text-align: right; display: none;">
+      <h2 style="margin-bottom: 24px;">Tổng cộng: <span id="cart-total" style="color: var(--primary);">$0.00</span></h2>
+      <a href="/checkout.html" class="btn-primary">Tiến hành Thanh toán</a>
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script>
+    function pageInit() {
+      const container = document.getElementById('cart-items');
+      const summary = document.getElementById('cart-summary');
+      const totalEl = document.getElementById('cart-total');
+
+      if (cart.length === 0) {
+        container.innerHTML = '<div class="empty-state"><h3>Giỏ hàng trống</h3><a href="/search.html" class="btn-secondary" style="margin-top:16px;">Khám phá ngay</a></div>';
+        return;
+      }
+
+      summary.style.display = 'block';
+      let total = 0;
+      cart.forEach((song, index) => {
+        total += song.price;
+        const div = document.createElement('div');
+        div.style.cssText = 'display: flex; gap: 24px; align-items: center; padding: 16px; background: var(--bg-card); margin-bottom: 16px; border-radius: var(--radius-card);';
+        div.innerHTML = `
+          <img src="${song.cover_url}" style="width: 80px; height: 80px; border-radius: 12px; object-fit: cover;">
+          <div style="flex: 1;">
+            <h3 style="font-size: 20px;">${song.title}</h3>
+            <p style="color: var(--text-secondary);">${song.artist}</p>
+          </div>
+          <div style="font-size: 20px; font-weight: bold;">$${song.price}</div>
+          <button onclick="remove(${index})" style="color: var(--error); padding: 8px;">Xóa</button>
+        `;
+        container.appendChild(div);
+      });
+      totalEl.textContent = '$' + total.toFixed(2);
+    }
+
+    function remove(index) {
+      cart.splice(index, 1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      window.location.reload();
+    }
+  </script>
+</body>
+</html>

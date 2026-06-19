@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thư Viện Của Tôi - Harmony</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    .library-item {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 16px;
+      background: var(--bg-card);
+      border-radius: var(--radius-btn);
+      margin-bottom: 16px;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: background 0.2s;
+    }
+    .library-item:hover {
+      background: var(--bg-hover);
+    }
+    .library-cover {
+      width: 64px;
+      height: 64px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .play-btn-small {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+    .download-btn {
+      color: var(--text-secondary);
+      font-size: 14px;
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--text-secondary);
+    }
+    .download-btn:hover {
+      color: #fff;
+      border-color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="/index.html" class="logo">HARMONY</a>
+      <nav class="nav-links">
+        <a href="/index.html">Trang chủ</a>
+        <a href="/search.html">Khám phá</a>
+        <a href="/library.html" class="active">Thư viện</a>
+      </nav>
+      <div class="header-actions">
+        <a href="/cart.html" id="cart-btn">🛒 <span id="cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="max-width: 800px; margin-top: 64px; padding-bottom: 96px;">
+    <h1 style="font-size: 36px; margin-bottom: 32px;">Thư Viện Nhạc Của Bạn</h1>
+    <div id="library-list"></div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script>
+    function pageInit() {
+      const container = document.getElementById('library-list');
+      const library = JSON.parse(localStorage.getItem('library')) || [];
+
+      if (library.length === 0) {
+        container.innerHTML = '<div class="empty-state"><h3>Thư viện trống</h3><p>Bạn chưa sở hữu bài hát nào.</p><a href="/search.html" class="btn-primary" style="margin-top:16px;">Khám phá ngay</a></div>';
+        return;
+      }
+
+      library.forEach(song => {
+        const div = document.createElement('div');
+        div.className = 'library-item';
+        div.innerHTML = `
+          <button class="play-btn-small">▶</button>
+          <img src="${song.cover_url}" class="library-cover">
+          <div style="flex: 1;">
+            <div style="font-weight: 600; font-size: 18px;">${song.title}</div>
+            <div style="color: var(--text-secondary); font-size: 14px;">${song.artist} • Lossless Master</div>
+          </div>
+          <button class="download-btn">⬇ Tải FLAC</button>
+        `;
+        container.appendChild(div);
+      });
+    }
+  </script>
+</body>
+</html>

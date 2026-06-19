@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết Bài hát - Harmony</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    .detail-header {
+      display: flex;
+      gap: 32px;
+      align-items: flex-end;
+      padding: 48px;
+      background: linear-gradient(180deg, rgba(139, 92, 246, 0.2) 0%, rgba(10, 10, 15, 0) 100%);
+      border-radius: var(--radius-card);
+      margin-bottom: 32px;
+    }
+    .cover-art {
+      width: 220px;
+      height: 220px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-hover);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .track-info {
+      flex: 1;
+    }
+    .track-type {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .track-title {
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+    }
+    .track-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+    .track-meta span.dot {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+    .track-meta strong {
+      color: var(--text-primary);
+    }
+    .action-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .price-tag {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: var(--radius-btn);
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s;
+    }
+    .price-tag:hover {
+      transform: scale(1.05);
+    }
+    .btn-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 20px;
+      transition: background 0.2s;
+    }
+    .btn-circle:hover {
+      background: rgba(255,255,255,0.2);
+    }
+    .description-section {
+      padding: 0 48px;
+      max-width: 800px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      font-size: 16px;
+    }
+    .description-section h3 {
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <a href="/index.html" class="logo">HARMONY</a>
+      <nav class="nav-links">
+        <a href="/index.html">Trang chủ</a>
+        <a href="/search.html">Khám phá</a>
+        <a href="/library.html">Thư viện</a>
+      </nav>
+      <div class="header-actions">
+        <a href="/cart.html" id="cart-btn">🛒 <span id="cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="margin-top: 40px; padding-bottom: 120px;" id="song-detail-container">
+    <div style="text-align:center; padding: 100px;">
+      <p style="color: var(--text-muted);">Đang tải dữ liệu...</p>
+    </div>
+  </main>
+
+  <!-- Player Bottom Bar -->
+  <div style="position: fixed; bottom: 0; left: 0; right: 0; height: 80px; background: rgba(24, 24, 31, 0.95); backdrop-filter: blur(10px); border-top: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; padding: 0 24px; z-index: 100;">
+    <div style="display: flex; align-items: center; gap: 16px; flex: 1;" id="player-info">
+      <!-- Player Info -->
+    </div>
+    <div style="flex: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;">
+      <div style="display: flex; gap: 24px; font-size: 20px; color: var(--text-primary); cursor: pointer;">
+        <span style="color: var(--text-muted);">&lvert;&lt;</span>
+        <span style="background: #fff; color: #000; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 14px;">▶</span>
+        <span style="color: var(--text-muted);">&gt;&rvert;</span>
+      </div>
+      <div style="width: 100%; max-width: 500px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px;">
+        <div style="width: 30%; height: 100%; background: var(--text-primary); border-radius: 2px;"></div>
+      </div>
+    </div>
+    <div style="flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 16px; color: var(--text-secondary);">
+      <span style="font-size: 14px;">🔊</span>
+      <div style="width: 80px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px;">
+        <div style="width: 70%; height: 100%; background: var(--text-primary); border-radius: 2px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script>
+    async function pageInit() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const songId = urlParams.get('id');
+      const container = document.getElementById('song-detail-container');
+      const playerInfo = document.getElementById('player-info');
+
+      if (!songId) {
+        container.innerHTML = '<div class="empty-state"><h3>Không tìm thấy bài hát</h3></div>';
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_URL}/songs/${songId}`);
+        if (!res.ok) throw new Error('Not found');
+        const song = await res.json();
+        
+        const m = Math.floor(song.duration / 60);
+        const s = song.duration % 60;
+        const durationStr = `${m}:${s < 10 ? '0'+s : s}`;
+
+        container.innerHTML = `
+          <div class="detail-header">
+            <img src="${song.cover_url}" class="cover-art" alt="Cover">
+            <div class="track-info">
+              <div class="track-type">Bài Hát Đơn</div>
+              <h1 class="track-title">${song.title}</h1>
+              <div class="track-meta">
+                <div style="width: 24px; height: 24px; border-radius: 50%; background: var(--primary); display:inline-block; vertical-align: middle;"></div>
+                <strong>${song.artist}</strong>
+                <span class="dot">•</span>
+                <span>Album: ${song.album}</span>
+                <span class="dot">•</span>
+                <span>${song.genre}</span>
+                <span class="dot">•</span>
+                <span>${durationStr}</span>
+              </div>
+              <div class="action-row">
+                <button class="price-tag" onclick='addToCart(${JSON.stringify(song).replace(/'/g, "&#39;")})'>
+                  Thêm vào giỏ - $${song.price}
+                </button>
+                <button class="btn-circle" title="Yêu thích">♥</button>
+                <button class="btn-circle" title="Chia sẻ" style="font-size: 16px;">↗</button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="description-section">
+            <h3>Về bài hát này</h3>
+            <p>
+              <strong>${song.title}</strong> là một kiệt tác âm nhạc được thể hiện bởi <strong>${song.artist}</strong>, 
+              nằm trong album đình đám <em>"${song.album}"</em>. Thuộc thể loại ${song.genre}, bản thu này 
+              mang đến một chất lượng âm thanh nguyên bản (Lossless Master) giúp người nghe đắm chìm vào 
+              từng giai điệu, chi tiết và cảm xúc chân thực nhất mà nghệ sĩ muốn truyền tải.
+            </p>
+            <p style="margin-top: 16px;">
+              Bản quyền phát hành thuộc về Harmony Music Store. Khi bạn mua bản nhạc này, bạn sẽ được sở hữu vĩnh viễn 
+              tệp tin âm thanh chất lượng cao nhất và trực tiếp ủng hộ cho nghệ sĩ ${song.artist}.
+            </p>
+          </div>
+        `;
+
+        playerInfo.innerHTML = `
+          <img src="${song.cover_url}" style="width: 48px; height: 48px; border-radius: 6px; object-fit: cover;">
+          <div>
+            <div style="font-weight: 600; font-size: 14px; color: var(--text-primary);">${song.title}</div>
+            <div style="font-size: 12px; color: var(--text-secondary);">${song.artist}</div>
+          </div>
+        `;
+      } catch (e) {
+        container.innerHTML = '<div class="empty-state"><h3>Có lỗi xảy ra khi tải bài hát</h3></div>';
+      }
+    }
+  </script>
+</body>
+</html>

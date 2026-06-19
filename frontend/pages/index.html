@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harmony Music Store - Premium Digital Music</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    /* CSS Riêng cho trang chủ để tăng độ WOW */
+    .hero-premium {
+      min-height: calc(100vh - 80px);
+      padding: 60px 0;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background: radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.15) 0%, rgba(10, 10, 15, 1) 50%);
+    }
+
+    .hero-title {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, #ffffff 0%, var(--primary-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -2px;
+    }
+
+    .hero-desc {
+      font-size: 18px;
+      color: var(--text-secondary);
+      margin-bottom: 48px;
+      max-width: 540px;
+      line-height: 1.7;
+    }
+
+    .hero-visual {
+      position: relative;
+      height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: var(--primary);
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.3;
+      z-index: 0;
+      animation: pulseGlow 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      0% { transform: scale(0.8); opacity: 0.2; }
+      100% { transform: scale(1.1); opacity: 0.4; }
+    }
+
+    .hero-album {
+      position: absolute;
+      border-radius: 24px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .hero-album:hover {
+      transform: scale(1.05) translateZ(20px) !important;
+      z-index: 10 !important;
+    }
+
+    .hero-album-1 {
+      width: 280px; height: 280px;
+      top: 50%; left: 50%;
+      margin-top: -260px; margin-left: -140px;
+      transform: rotate(-10deg) translate(-80px, -20px);
+      z-index: 2;
+    }
+    .hero-album-2 {
+      width: 320px; height: 320px;
+      top: 50%; left: 50%;
+      margin-top: -280px; margin-left: -160px;
+      transform: rotate(5deg) translate(80px, 40px);
+      z-index: 3;
+    }
+    .hero-album-3 {
+      width: 220px; height: 220px;
+      top: 50%; left: 50%;
+      margin-top: -230px; margin-left: -110px;
+      transform: rotate(15deg) translate(140px, -100px);
+      z-index: 1;
+    }
+
+    .btn-rounded {
+      border-radius: 30px;
+      padding: 16px 40px;
+      font-size: 18px;
+    }
+    
+    .btn-outline-glass {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+    }
+    .btn-outline-glass:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.3);
+    }
+
+    .section-spacing {
+      margin-top: 96px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <a href="/index.html" class="logo">HARMONY</a>
+      <nav class="nav-links">
+        <a href="/index.html" class="active">Trang chủ</a>
+        <a href="/search.html">Khám phá</a>
+        <a href="/library.html">Thư viện</a>
+      </nav>
+      <div class="header-actions">
+        <a href="/cart.html" id="cart-btn">🛒 <span id="cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-premium">
+    <div class="container" style="display: flex; align-items: center; justify-content: space-between; gap: 64px; width: 100%;">
+      <div style="flex: 1; z-index: 10;">
+        <h1 class="hero-title">Âm Nhạc Đích Thực.<br>Sở Hữu Vĩnh Viễn.</h1>
+        <p class="hero-desc">Đắm chìm trong kho tàng âm nhạc Lossless Master. Trải nghiệm nền tảng mua bán nhạc số cao cấp nhất dành riêng cho người chơi hệ Audiophile.</p>
+        <div style="display: flex; gap: 20px;">
+          <a href="/search.html" class="btn-primary btn-rounded">Khám phá ngay</a>
+          <a href="/search.html?genre=Pop" class="btn-secondary btn-rounded btn-outline-glass">Xem xu hướng</a>
+        </div>
+        
+        <div style="margin-top: 48px; display: flex; align-items: center; gap: 24px; color: var(--text-muted); font-size: 14px;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="color: var(--primary);">✓</span> 100% Lossless FLAC
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="color: var(--primary);">✓</span> Ủng hộ trực tiếp Nghệ sĩ
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="color: var(--primary);">✓</span> Nghe ngoại tuyến
+          </div>
+        </div>
+      </div>
+      
+      <div class="hero-visual" style="flex: 1;">
+        <div class="hero-glow"></div>
+        <img src="/assets/electronic_cover_1781853571596.png" class="hero-album hero-album-1" alt="Album Cover 1">
+        <img src="/assets/lofi_cover_1781853594771.png" class="hero-album hero-album-2" alt="Album Cover 2">
+        <img src="/assets/jazz_cover_1781853583852.png" class="hero-album hero-album-3" alt="Album Cover 3">
+      </div>
+    </div>
+  </section>
+
+  <!-- Trending Section -->
+  <main class="container section-spacing">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 32px;">
+      <div>
+        <p style="color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px;">HOT NHẤT TUẦN NÀY</p>
+        <h2 class="section-title" style="margin-bottom: 0;">Xu Hướng Nghe Nhạc</h2>
+      </div>
+      <a href="/search.html?sortBy=price_desc" style="color: var(--text-secondary); font-weight: 500;">Xem tất cả →</a>
+    </div>
+    
+    <div class="grid-cards" id="featured-songs">
+      <!-- Injected by JS -->
+    </div>
+  </main>
+  
+  <!-- Categories Section -->
+  <section class="container section-spacing" style="padding-bottom: 96px;">
+    <h2 class="section-title" style="text-align: center; margin-bottom: 48px;">Đa Dạng Thể Loại</h2>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;">
+      <!-- Pop -->
+      <a href="/search.html?genre=Pop" style="height: 120px; border-radius: 16px; background: linear-gradient(135deg, #EC4899, #8B5CF6); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; color: #fff; box-shadow: var(--shadow-hover); transition: transform 0.2s;">
+        Pop
+      </a>
+      <!-- Rock -->
+      <a href="/search.html?genre=Rock" style="height: 120px; border-radius: 16px; background: linear-gradient(135deg, #EF4444, #F59E0B); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; color: #fff; box-shadow: var(--shadow-hover); transition: transform 0.2s;">
+        Rock
+      </a>
+      <!-- Synthwave -->
+      <a href="/search.html?genre=Synthwave" style="height: 120px; border-radius: 16px; background: linear-gradient(135deg, #3B82F6, #8B5CF6); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; color: #fff; box-shadow: var(--shadow-hover); transition: transform 0.2s;">
+        Synthwave
+      </a>
+      <!-- Hip Hop -->
+      <a href="/search.html?genre=Hip Hop" style="height: 120px; border-radius: 16px; background: linear-gradient(135deg, #10B981, #3B82F6); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; color: #fff; box-shadow: var(--shadow-hover); transition: transform 0.2s;">
+        Hip Hop
+      </a>
+    </div>
+  </section>
+
+  <footer style="padding: 64px 0; background: rgba(24, 24, 31, 0.5); border-top: 1px solid rgba(255,255,255,0.05); text-align: center; color: var(--text-muted);">
+    <div class="container">
+      <h2 style="color: #fff; margin-bottom: 16px; font-weight: 800; letter-spacing: 2px;">HARMONY</h2>
+      <p style="margin-bottom: 24px;">Nền tảng âm nhạc số cao cấp dành cho Audiophile.</p>
+      <div style="display: flex; justify-content: center; gap: 24px;">
+        <a href="/about.html">Về chúng tôi</a>
+        <a href="/artists.html">Dành cho Nghệ sĩ</a>
+        <a href="/legal.html">Điều khoản</a>
+        <a href="/legal.html">Bảo mật</a>
+        <a href="/admin-dashboard.html" style="color: var(--primary);">Admin Dashboard</a>
+      </div>
+      <p style="margin-top: 48px;">&copy; 2026 Harmony Music Store.</p>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+  <script>
+    async function pageInit() {
+      const container = document.getElementById('featured-songs');
+      try {
+        const res = await fetch(`${API_URL}/songs?featured=true`);
+        const songs = await res.json();
+        // Giới hạn 5 bài hot nhất
+        songs.slice(0, 5).forEach(song => container.appendChild(renderSongCard(song)));
+      } catch (err) {
+        container.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><h3>Không thể kết nối máy chủ</h3><p>Vui lòng khởi động lại server.</p></div>';
+      }
+    }
+  </script>
+</body>
+</html>
